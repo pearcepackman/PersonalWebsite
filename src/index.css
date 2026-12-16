@@ -166,9 +166,9 @@
   /* ── Nav ── the outer box keeps its height when the bar shrinks, so nothing below it jumps */
   .nav { position: sticky; top: 16px; z-index: 5; display: flex; align-items: flex-start; max-width: 1360px; height: 60px; margin: 16px auto 0; padding: 0 var(--edge); pointer-events: none; }
   .nav > * { pointer-events: auto; }
-  .nav .bar { display: flex; align-items: center; gap: 4px; width: 100%; max-width: 100%; min-height: 60px; margin: 0 auto; padding: 8px 14px 8px 22px; border-radius: 999px; transition: max-width 0.6s var(--ease), min-height 0.5s var(--ease), translate 0.5s var(--ease); }
-  /* Solid enough to read over white demo videos */
-  .nav.slim .bar { background: rgba(9, 9, 27, 0.82); max-width: 860px; min-height: 52px; translate: 0 -6px; }
+  .nav .bar { display: flex; align-items: center; gap: 4px; width: 100%; max-width: 100%; min-height: 60px; margin: 0 auto; padding: 8px 14px 8px 22px; border-radius: 999px; transition: max-width 0.6s var(--ease), min-height 0.5s var(--ease), translate 0.5s var(--ease), background-color 0.4s; }
+  /* Nearly solid, or the bar pulses as bright text and videos scroll under it */
+  .nav.slim .bar { background-color: rgba(4, 4, 15, 0.96); max-width: 860px; min-height: 52px; translate: 0 -6px; }
   .nav .me { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-right: auto; font-weight: 600; white-space: nowrap; }
   .mark { position: relative; width: 22px; height: 22px; }
   .mark svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -401,11 +401,17 @@
   /* ── Reveal ── set by usePageMotion, never by React, and never in the prerendered HTML.
      Hiding has no transition, so nothing is ever seen fading out. */
   .rv[data-reveal="hidden"] { opacity: 0; transform: translateY(56px) scale(0.97); }
-  .rv[data-reveal="shown"] { transition: opacity 1s var(--ease), transform 1s var(--ease); }
+  .rv[data-reveal="shown"] { transition: opacity 1s var(--ease) var(--wait, 0s), transform 1s var(--ease) var(--wait, 0s); }
+  /* Frosted panels hold still and only their contents animate. Opacity below 1 around a
+     backdrop-filter cuts it off from the page behind, so it turns flat grey and snaps to glass at
+     the end. Moving the panel makes its bright top edge shimmer. */
+  .rv[data-reveal="hidden"]:is(.frost, :has(.frost)) { opacity: 1; transform: none; }
+  :is(.rv.frost[data-reveal="hidden"], .rv[data-reveal="hidden"] .frost) > * { opacity: 0; transform: translateY(28px); }
+  :is(.rv.frost[data-reveal="shown"], .rv[data-reveal="shown"] .frost) > * { transition: opacity 1s var(--ease) var(--wait, 0s), transform 1s var(--ease) var(--wait, 0s); }
   /* Cards in a row arrive one after another */
-  :is(.grid2, .grid3, .grid4) > .rv[data-reveal="shown"]:nth-child(2) { transition-delay: 0.1s; }
-  :is(.grid2, .grid3, .grid4) > .rv[data-reveal="shown"]:nth-child(3) { transition-delay: 0.2s; }
-  :is(.grid2, .grid3, .grid4) > .rv[data-reveal="shown"]:nth-child(4) { transition-delay: 0.3s; }
+  :is(.grid2, .grid3, .grid4) > .rv[data-reveal="shown"]:nth-child(2) { --wait: 0.1s; }
+  :is(.grid2, .grid3, .grid4) > .rv[data-reveal="shown"]:nth-child(3) { --wait: 0.2s; }
+  :is(.grid2, .grid3, .grid4) > .rv[data-reveal="shown"]:nth-child(4) { --wait: 0.3s; }
   .rv[data-reveal="hidden"] .draw * { stroke-dashoffset: var(--len, 200); transition: none; }
 
   /* Anything marked data-pause stops animating while it's off screen */
