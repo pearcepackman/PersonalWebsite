@@ -88,6 +88,7 @@ Add `rv` to fade something up the first time it scrolls into view. It plays once
 - The HTML ships visible. The hook sets `data-reveal` only on elements that are off screen, so nothing on screen blinks and the page stays readable if JS fails. An older version prerendered hidden content and delayed the largest paint by over a second.
 - **Never set `data-reveal` from React.** The hook owns it, and React doesn't know it's there.
 - **Never put `rv` on an element that sets its own transform**, such as a flip card or the hero frame. The two transforms fight. Wrap it (`.cell rv`) instead.
+- **Never fade or move a `.frost` panel on reveal, or fade anything around it.** Opacity below 1 cuts `backdrop-filter` off from the page behind, so the glass shows as flat grey and snaps into place when the fade ends. Moving it makes the top edge shimmer. The reveal keeps frosted panels still and animates only their contents.
 
 ### Pause: `data-pause`
 Anything with looping animation needs a `data-pause` ancestor. It gets `data-off` while off screen, which pauses every CSS animation inside. `Section` already does this. JS loops have to stop themselves.
