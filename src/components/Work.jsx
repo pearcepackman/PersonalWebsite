@@ -13,9 +13,9 @@ const JOBS = [
     dates: "April 2026 – Present",
     icon: "layers",
     title: "First Engineer on Internal Projects",
-    lead: "I designed and built the recruiting platform their team now uses.",
+    lead: "I designed and built the recruiting platform our team uses.",
     bullets: [
-      "Built their recruiting platform end to end, by myself: architecture, Azure infrastructure, and 680+ automated tests behind CI/CD.",
+      "Sole developer, responsible for the architecture, Azure infrastructure, CI/CD, and 680+ automated tests.",
       "Took it from an empty repo to a live v1 in about six weeks.",
       "Built 10+ AI features, like resume parsing and candidate scoring, through one Claude API layer with cost tracking and rate limits.",
       "One of two lead developers on an AI-powered CRM. I built the pipeline and leads modules and set up our sprints.",
@@ -24,7 +24,7 @@ const JOBS = [
     tags: ["React", "Node.js", "TypeScript", "PostgreSQL", "Azure", "Claude API", "Playwright"],
     story: [
       "I joined Occams as an intern in April. Recruiting was running on a general-purpose CRM that didn’t fit how the team works, and I was given some basic requirements for something better. From there I planned the architecture, built the platform from an empty repo, and had v1 live in about six weeks.",
-      "Once people were using it, the work became a conversation. I helped the recruiters get set up and met with them regularly, including one three-hour session where we walked through a real workday together, and what I heard in those meetings shaped what I built next. The feedback has been really positive, especially on AI features like resume parsing and candidate scoring.",
+      "Once people were using it, their feedback drove the work. I helped the recruiters get set up and met with them regularly, including one three-hour session where we walked through a real workday together. The response has been really positive, especially on AI features like resume parsing and candidate scoring.",
       "I also learned a lot along the way. I put off automated testing for longer than I should have, and it took a few attempts at login before I landed on Microsoft SSO, which is what the team had wanted from the start. Today I maintain the platform and keep adding to it, with more than 680 tests making sure new features don’t break the old ones.",
     ],
   },
@@ -38,7 +38,7 @@ const JOBS = [
     title: "Privacy-Preserving Indoor Navigation",
     lead: "Navigation that works inside buildings, where GPS doesn’t.",
     bullets: [
-      "Built a real-time indoor navigation app using 20+ Bluetooth beacons across 3 floors of a UMBC building.",
+      "Worked with a team to build a real-time indoor navigation app using 20+ Bluetooth beacons across 3 floors of a UMBC building.",
       "Owned the hardware layer: beacon installation, signal processing, and device ranging, plus A* pathfinding across floors.",
       "Presented at three UMBC research days, including a live demo for the CSEE department chair.",
       "Developing the IoT hardware and firmware curriculum for SPACES, a new UMBC course launching in 2027.",

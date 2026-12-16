@@ -25,7 +25,8 @@ const PROJECTS = [
     icon: "bars",
     image: { src: corepanel, width: 816, height: 644, alt: "CorePanel showing live CPU, GPU, RAM and disk charts" },
     demo: corepanelDemo,
-    text: "A desktop system monitor built with Qt. It reads live hardware sensor data and charts CPU, GPU, RAM, and disk usage and temperatures in real time.",
+    whole: true,
+    text: "A desktop system monitor built with Qt. It reads live hardware sensor data and charts CPU and GPU usage and temperature, along with RAM and disk usage, in real time.",
     tags: ["C++", "C#", "Qt", "QtCharts"],
   },
   {
@@ -48,15 +49,25 @@ function Demo({ src }) {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
     const video = ref.current;
+    // React sets the muted property but not the attribute, and iOS checks the attribute.
+    video.defaultMuted = true;
+    let visible = false;
+    // Phones can refuse autoplay, for example in Low Power Mode. They allow it after a tap.
+    const start = () => {
+      if (visible) video.play().catch(() => addEventListener("touchend", start, { once: true }));
+    };
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.at(-1).intersectionRatio >= 0.25) video.play().catch(() => {});
+        visible = entries.at(-1).intersectionRatio >= 0.25;
+        if (visible) start();
         else video.pause();
       },
       { threshold: 0.25 }
     );
     observer.observe(video);
     return () => {
+      visible = false;
+      removeEventListener("touchend", start);
       observer.disconnect();
       video.pause();
     };
@@ -78,7 +89,7 @@ function Demo({ src }) {
   );
 }
 
-function Project({ title, href, icon, image, demo, phone, text, tags }) {
+function Project({ title, href, icon, image, demo, phone, whole, text, tags }) {
   const media = (
     <>
       <img {...image} loading="lazy" />
@@ -92,7 +103,7 @@ function Project({ title, href, icon, image, demo, phone, text, tags }) {
         {phone ? (
           <div className="pic phone"><div className="device">{media}</div></div>
         ) : (
-          <div className="pic">{media}</div>
+          <div className={whole ? "pic whole" : "pic"}>{media}</div>
         )}
         <div className="body">
           <div className="top">

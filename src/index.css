@@ -275,10 +275,13 @@
   .proj:hover { transform: translateY(-5px); }
   .pic { position: relative; overflow: hidden; min-height: 240px; border-radius: 20px; background: #06060c; }
   .pic img, .pic video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .pic.whole { background: #202020; }
+  .pic.whole :is(img, video) { object-fit: contain; }
   .pic video { opacity: 0; transition: opacity 0.6s; }
   .pic video[data-playing="true"] { opacity: 1; }
   .pic.phone { background: radial-gradient(circle at 50% 50%, #1b1a48, #06060f 75%); }
-  .pic .device { position: absolute; left: 50%; top: 5.5%; height: 89%; aspect-ratio: 592 / 1280; transform: translateX(-50%); overflow: hidden; border-radius: 22px; }
+  /* Wide enough to read, so the bottom of the screen runs off the edge */
+  .pic .device { position: absolute; left: 50%; top: 9%; width: min(58%, 250px); aspect-ratio: 592 / 1280; transform: translateX(-50%); overflow: hidden; border-radius: 22px; }
   .proj .body { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: clamp(20px, 3vw, 44px); }
   .proj .top { display: flex; align-items: center; gap: 14px; }
   .proj h3 { flex: 1; font-size: clamp(20px, 1.85vw, 28px); font-weight: 500; letter-spacing: calc(var(--ls) * 0.8); line-height: 1.1; }
@@ -286,8 +289,11 @@
   .proj:hover .go { transform: translate(3px, -3px); }
   .proj .body > p { max-width: 46ch; color: var(--dim); }
   @media (max-width: 820px) {
-    .proj { grid-template-columns: 1fr; }
+    /* Not a one-column grid: Safari collapses a grid item that only has an aspect-ratio */
+    .proj { display: block; min-height: 0; }
     .pic { aspect-ratio: 16 / 10; min-height: 0; }
+    .pic.whole { aspect-ratio: 816 / 644; }
+    .pic.phone { aspect-ratio: 1; }
   }
 
   /* ── How I Build ── */
@@ -355,6 +361,7 @@
   .face.back .text { display: grid; gap: 10px; padding-right: 18px; color: var(--dim); }
   @media (max-width: 1100px) {
     .tiles { grid-template-columns: 1fr; }
+    .tiles > .rv { display: block; } /* same Safari collapse as .proj */
     .tile { aspect-ratio: 16 / 10; }
     .face.front .shot img { object-position: 50% 32%; }
   }

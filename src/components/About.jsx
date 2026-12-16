@@ -12,8 +12,8 @@ const TILES = [
     src: garage,
     alt: "Pearce on a roof next to solar panels",
     story: [
-      ["Mechanic", "Honestly I just wanted to know how cars actually worked so I could fix my own someday. Skipped college right out of high school and became a mechanic for about a year instead. Nothing glamorous, mostly oil changes and brake jobs, but I learned a ton just from being under the hood every day."],
-      ["Solar and Construction", "After that I got into solar. Ran wire, installed panels, spent a lot of time on roofs and job sites, even traveled for some of it. Solid experience, I just figured out pretty quick it wasn’t going to be my long term thing."],
+      ["Mechanic", "Honestly, I just wanted to know how cars worked so I could fix my own someday. Instead of going straight to college, I spent about a year as a mechanic. It was nothing glamorous, mostly oil changes and brake jobs, but I learned a ton from being under the hood every day."],
+      ["Solar and Construction", "After that I got into solar, running wire and installing panels on roofs and job sites, and even traveling for some of it. It was solid experience, but I figured out pretty quickly that it wasn’t going to be my long-term thing."],
     ],
   },
   {
@@ -90,7 +90,7 @@ export default function About() {
   return (
     <Section id="about" title="About" art={<Galaxy />}>
       <p className="quote rv">
-        From mechanic, to solar, to now software, my path hasn’t exactly been conventional. But learning how and why things work, and building my own tools with it, is what I love to do.
+        I worked as a mechanic and a solar installer before I got into software. I’ve always loved learning how things work and building my own tools.
       </p>
       <div className="grid3 tiles">
         {TILES.map((t) => <Tile key={t.title} {...t} />)}

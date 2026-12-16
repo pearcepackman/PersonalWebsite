@@ -36,7 +36,7 @@ export default function Hero() {
         <div>
           <h1>Pearce<br />Packman</h1>
           <p className="lede">
-            Software engineer building full-stack apps, cloud infrastructure, and AI features. CS at UMBC, graduating December 2026.
+            Software engineer at Occams Group, where I built the recruiting platform our team uses. CS at UMBC, graduating December 2026.
           </p>
           <div className="cta">
             <a className="pill solid" href="/websiteResume.pdf" target="_blank" rel="noopener">Resume <ArrowIcon /></a>

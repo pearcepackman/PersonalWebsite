@@ -67,6 +67,7 @@ Dark only. No second accent color.
 - `.pill` for buttons, `.pill.solid` for the main one. `.tags` for plain labels, `.chip` for toolbox items.
 
 Layout rules:
+- Don't size a grid item by `aspect-ratio` alone when its content is absolutely positioned. Chrome stretches it, Safari collapses it to nothing. This hid the project videos on every iPhone. Use a block parent (`.proj` on phones).
 - Cards in a set are the same size. Use the `.grid2`, `.grid3` and `.grid4` grids and let the rows stretch.
 - No stat boxes or count-up numbers. Numbers go in sentences.
 - No cursor effects: no custom cursors, trails or spotlights. The slight tilt on the hero photo is the one exception.
@@ -110,7 +111,7 @@ In both, the hidden side has `inert` and stays in the HTML for crawlers.
 ## Photos and Video
 - Resize photos before importing: about 1000px on the long side, WebP, metadata stripped (`magick in.jpg -auto-orient -resize '1000x1000>' -quality 78 -strip out.webp`).
 - Set `width` and `height` or a fixed aspect ratio so nothing shifts.
-- Demo clips are compressed MP4s, not GIFs, with a still as the poster. Use `preload="none"` and no `autoPlay`. Play only in view, and never under reduced motion.
+- Demo clips are compressed MP4s, not GIFs, with a still as the poster. Use `preload="none"` and no `autoPlay`. Play only in view, and never under reduced motion. Phones can refuse to autoplay, so the still has to make sense alone and playback retries after a tap.
 
 ## Accessibility
 - One `<h1>` (the name), an `<h2>` per section, `<h3>` inside. Don't skip levels.
