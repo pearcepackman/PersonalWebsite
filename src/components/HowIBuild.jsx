@@ -22,7 +22,7 @@ const STEPS = [
   },
   {
     title: "Ship",
-    text: "It merges once CI is green.",
+    text: "I try the feature myself, and it merges once CI is green.",
     icon: <><path d="M15 25V7M8 13l7-7 7 7" /><path d="M6 25h18" /></>,
   },
 ];

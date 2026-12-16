@@ -16,7 +16,7 @@ const PROJECTS = [
     icon: "orbit",
     image: { src: collision, width: 900, height: 563, alt: "Two planets mid-collision, thousands of glowing particles colored by impact heat" },
     demo: collisionDemo,
-    text: "Two planets made of thousands of particles, smashing together in real time. The GPU computes gravity up to 216x faster than one CPU core, and the simulation holds 60 fps with 10,000 particles. Built with a classmate for Parallel and Distributed Processing.",
+    text: "Two planets made of thousands of particles, smashing together in real time. With 64,000 particles, the GPU computes gravity 216x faster than one CPU core, and the full simulation holds 60 fps with 10,000. Built with a classmate for Parallel and Distributed Processing.",
     tags: ["C++", "OpenMP", "HIP", "Barnes-Hut", "Python"],
   },
   {
@@ -36,8 +36,8 @@ const PROJECTS = [
     image: { src: smarthome, width: 592, height: 1280, alt: "Phone app showing live air quality, light and motion readings" },
     demo: smarthomeDemo,
     phone: true,
-    text: "A full-stack IoT platform. ESP32 sensors report temperature, humidity, gas, and motion over MQTT to a Node.js backend and a React Native app.",
-    tags: ["ESP32", "MQTT", "React Native", "Node.js"],
+    text: "A full-stack IoT platform. An ESP32 reads temperature, humidity, gas, and motion and sends it over USB serial to a Node.js backend, which feeds a React Native app.",
+    tags: ["ESP32", "React Native", "Node.js", "SQLite"],
   },
 ];
 

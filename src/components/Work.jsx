@@ -17,9 +17,9 @@ const JOBS = [
     bullets: [
       "Sole developer, responsible for the architecture, Azure infrastructure, CI/CD, and 680+ automated tests.",
       "Took it from an empty repo to a live v1 in about six weeks.",
+      "Went from intern in April to engineer in October.",
       "Built 10+ AI features, like resume parsing and candidate scoring, through one Claude API layer with cost tracking and rate limits.",
       "One of two lead developers on an AI-powered CRM. I built the pipeline and leads modules and set up our sprints.",
-      "Converted from intern to engineer.",
     ],
     tags: ["React", "Node.js", "TypeScript", "PostgreSQL", "Azure", "Claude API", "Playwright"],
     story: [

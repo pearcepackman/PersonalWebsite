@@ -167,7 +167,8 @@
   .nav { position: sticky; top: 16px; z-index: 5; display: flex; align-items: flex-start; max-width: 1360px; height: 60px; margin: 16px auto 0; padding: 0 var(--edge); pointer-events: none; }
   .nav > * { pointer-events: auto; }
   .nav .bar { display: flex; align-items: center; gap: 4px; width: 100%; max-width: 100%; min-height: 60px; margin: 0 auto; padding: 8px 14px 8px 22px; border-radius: 999px; transition: max-width 0.6s var(--ease), min-height 0.5s var(--ease), translate 0.5s var(--ease); }
-  .nav.slim .bar { max-width: 860px; min-height: 52px; translate: 0 -6px; }
+  /* Solid enough to read over white demo videos */
+  .nav.slim .bar { background: rgba(9, 9, 27, 0.82); max-width: 860px; min-height: 52px; translate: 0 -6px; }
   .nav .me { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-right: auto; font-weight: 600; white-space: nowrap; }
   .mark { position: relative; width: 22px; height: 22px; }
   .mark svg { display: block; width: 100%; height: 100%; overflow: visible; }

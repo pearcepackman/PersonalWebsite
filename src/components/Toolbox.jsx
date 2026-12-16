@@ -5,7 +5,7 @@ import Logo from "./ui/Logo";
 
 // Each item is [label, logo]. The logo is optional.
 const KIT = [
-  ["Languages", "code", [["TypeScript", "typescript"], ["C++", "cplusplus"], ["C", "c"], ["JavaScript", "javascript"], ["Python", "python"], ["SQL"], ["Bash", "bash"]]],
+  ["Languages", "code", [["TypeScript", "typescript"], ["C++", "cplusplus"], ["C", "c"], ["C#"], ["JavaScript", "javascript"], ["Python", "python"], ["SQL"], ["Bash", "bash"]]],
   ["Frontend", "layers", [["React", "react"], ["React Native", "react"], ["Qt", "qt"], ["Tailwind CSS", "tailwind"], ["HTML", "html"], ["CSS", "css"]]],
   ["Backend", "bars", [["Node.js", "node"], ["Express", "express"], ["PostgreSQL", "postgres"], ["Prisma", "prisma"], ["REST APIs"], ["Zod"]]],
   ["Cloud and Testing", "gear", [["Azure", "azure"], ["Docker", "docker"], ["GitHub Actions", "actions"], ["Jest", "jest"], ["Playwright", "playwright"], ["Supertest"]]],

@@ -14,7 +14,7 @@ Pearce works mostly in TypeScript, React, Node.js, PostgreSQL, and Azure, and bu
 
 - [Planet Collision Simulator](https://github.com/pearcepackman/CMSC483-Collision-Simulation): Two planets made of thousands of particles colliding in real time, with CPU and GPU versions. C++, OpenMP, HIP, Python. Built with a classmate.
 - [CorePanel](https://github.com/pearcepackman/CorePanel): Desktop system monitor that charts live CPU, GPU, RAM, and disk data. C++, C#, Qt.
-- [Smart Home Dashboard](https://github.com/pearcepackman/Smart-home-dashboard): ESP32 sensors reporting over MQTT to a Node.js backend and a React Native app.
+- [Smart Home Dashboard](https://github.com/pearcepackman/Smart-home-dashboard): ESP32 sensors reporting over USB serial to a Node.js backend and a React Native app.
 
 ## Education
 
