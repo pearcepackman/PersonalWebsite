@@ -1,94 +1,121 @@
-import { useEffect, useRef } from "react";
-import SectionHeader from "./ui/SectionHeader";
-import Reveal from "./ui/Reveal";
-import Container from "./ui/Container";
-import { useScrollReveal } from "../hooks/useScrollReveal";
+import { useEffect, useRef, useState } from "react";
+import collision from "../assets/projects/collision.webp";
+import collisionDemo from "../assets/projects/collision-demo.mp4";
+import corepanel from "../assets/projects/corepanel.webp";
 import corepanelDemo from "../assets/projects/corepanel-demo.mp4";
+import smarthome from "../assets/projects/smarthome.webp";
 import smarthomeDemo from "../assets/projects/smarthome-demo.mp4";
+import Section from "./ui/Section";
+import Badge from "./ui/Badge";
+import { GoIcon } from "./ui/icons";
 
 const PROJECTS = [
   {
-    id: "corepanel",
-    title: "CorePanel",
-    href: "https://github.com/pearcepackman/CorePanel",
-    badge: null,
-    demo: corepanelDemo,
-    desc: "Desktop system monitor built with Qt, visualizing live CPU, GPU, RAM, and disk metrics via real-time charts using LibreHardwareMonitor sensor data.",
-    tags: "C++ · C# · Qt · QtCharts · LibreHardwareMonitor",
+    title: "Planet Collision Simulator",
+    href: "https://github.com/pearcepackman/CMSC483-Collision-Simulation",
+    icon: "orbit",
+    image: { src: collision, width: 900, height: 563, alt: "Two planets mid-collision, thousands of glowing particles colored by impact heat" },
+    demo: collisionDemo,
+    text: "Two planets made of thousands of particles, smashing together in real time. The GPU computes gravity up to 216x faster than one CPU core, and the simulation holds 60 fps with 10,000 particles. Built with a classmate for Parallel and Distributed Processing.",
+    tags: ["C++", "OpenMP", "HIP", "Barnes-Hut", "Python"],
   },
   {
-    id: "smarthome",
+    title: "CorePanel",
+    href: "https://github.com/pearcepackman/CorePanel",
+    icon: "bars",
+    image: { src: corepanel, width: 816, height: 644, alt: "CorePanel showing live CPU, GPU, RAM and disk charts" },
+    demo: corepanelDemo,
+    text: "A desktop system monitor built with Qt. It reads live hardware sensor data and charts CPU, GPU, RAM, and disk usage and temperatures in real time.",
+    tags: ["C++", "C#", "Qt", "QtCharts"],
+  },
+  {
     title: "Smart Home Dashboard",
     href: "https://github.com/pearcepackman/Smart-home-dashboard",
-    badge: null,
+    icon: "ping",
+    image: { src: smarthome, width: 592, height: 1280, alt: "Phone app showing live air quality, light and motion readings" },
     demo: smarthomeDemo,
-    desc: "Full-stack IoT platform using ESP32, Node.js, and React Native to monitor real-time temperature, humidity, gas, and motion data over MQTT.",
-    tags: "ESP32 · MQTT · React Native · Node.js · TypeScript",
+    phone: true,
+    text: "A full-stack IoT platform. ESP32 sensors report temperature, humidity, gas, and motion over MQTT to a Node.js backend and a React Native app.",
+    tags: ["ESP32", "MQTT", "React Native", "Node.js"],
   },
 ];
 
-// Autoplay video only once actually scrolled into view, and pauses again once scrolled
-// away — not just `autoPlay` on mount. Video decode is real, ongoing CPU/GPU work even
-// while muted and even while off-screen; `autoPlay` also makes the browser start fetching
-// immediately on page load, competing with the actual critical-path resources (JS, fonts)
-// for bandwidth right when it matters most. `preload="none"` means nothing loads at all
-// until this component decides to actually play it.
-function ProjectVideo({ src }) {
-  const videoRef = useRef(null);
-  const [observedRef, isHidden] = useScrollReveal({ amount: 0.2, margin: "0px 0px -10% 0px" });
+// Nothing downloads until the row is on screen. The still shows until the first frame is ready.
+function Demo({ src }) {
+  const ref = useRef(null);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (isHidden) video.pause();
-    else video.play().catch(() => {});
-  }, [isHidden]);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const video = ref.current;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.at(-1).intersectionRatio >= 0.25) video.play().catch(() => {});
+        else video.pause();
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(video);
+    return () => {
+      observer.disconnect();
+      video.pause();
+    };
+  }, []);
 
   return (
-    <div ref={observedRef} className="aspect-[4/3] overflow-hidden border-b border-line bg-bg-2">
-      <video
-        ref={videoRef}
-        src={src}
-        loop
-        muted
-        playsInline
-        preload="none"
-        aria-hidden="true"
-        className="h-full w-full object-contain"
-      />
+    <video
+      ref={ref}
+      src={src}
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-hidden="true"
+      tabIndex={-1}
+      data-playing={playing}
+      onPlaying={() => setPlaying(true)}
+    />
+  );
+}
+
+function Project({ title, href, icon, image, demo, phone, text, tags }) {
+  const media = (
+    <>
+      <img {...image} loading="lazy" />
+      {demo && <Demo src={demo} />}
+    </>
+  );
+
+  return (
+    <div className="rv">
+      <a className="proj glass frost" href={href} target="_blank" rel="noopener">
+        {phone ? (
+          <div className="pic phone"><div className="device">{media}</div></div>
+        ) : (
+          <div className="pic">{media}</div>
+        )}
+        <div className="body">
+          <div className="top">
+            <Badge icon={icon} small />
+            <h3>{title}</h3>
+            <GoIcon />
+          </div>
+          <p>{text}</p>
+          <div className="tags">
+            {tags.map((t) => <span key={t}>{t}</span>)}
+          </div>
+        </div>
+      </a>
     </div>
   );
 }
 
 export default function Projects() {
   return (
-    <section id="projects" className="border-t border-line py-24 md:py-[110px]">
-      <Container>
-        <SectionHeader number="03" label="Projects" />
-
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
-          {PROJECTS.map((p, i) => (
-            <Reveal key={p.id} delay={i * 0.06} as="a" href={p.href} target="_blank" rel="noopener noreferrer" className="block h-full">
-              <div className="group h-full border border-line bg-bg transition-[translate,border-color,background-color,box-shadow] duration-[450ms] ease-[cubic-bezier(0.19,1,0.22,1)] hover:-translate-y-2 hover:border-accent hover:shadow-[0_18px_34px_-16px_rgba(0,0,0,0.4)]">
-                {p.demo && <ProjectVideo src={p.demo} />}
-                <div className="p-7 transition-colors duration-[450ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:bg-bg-2">
-                  {p.badge && (
-                    <div className="mb-3 font-mono text-[11px] tracking-[0.05em] text-accent">{p.badge}</div>
-                  )}
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="font-serif text-[24px] font-normal leading-[1.1] text-text transition-colors duration-[450ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:text-accent">
-                      {p.title}
-                    </h3>
-                    <span className="shrink-0 text-[16px] text-muted transition-transform duration-[450ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-accent">↗︎</span>
-                  </div>
-                  <p className="mt-3 text-[15px] leading-[1.7] text-text-2">{p.desc}</p>
-                  <div className="mt-5 font-mono text-[11px] tracking-[0.05em] text-muted">{p.tags}</div>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </Container>
-    </section>
+    <Section id="projects" title="Projects">
+      <div className="plist">
+        {PROJECTS.map((p) => <Project key={p.title} {...p} />)}
+      </div>
+    </Section>
   );
 }

@@ -12,6 +12,7 @@ Thumbs.db
 
 .claude/settings.local.json
 docs/personal-context.md
+docs/drafts/
 design-demo.html
 deck-tuner.html
 design-reference.html

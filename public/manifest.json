@@ -1,10 +1,10 @@
 {
   "short_name": "Pearce Packman",
-  "name": "Pearce Packman — Software Engineer",
+  "name": "Pearce Packman - Software Engineer",
   "icons": [
     {
       "src": "favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
+      "sizes": "48x48 32x32 16x16",
       "type": "image/x-icon"
     },
     {
@@ -20,6 +20,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#1a1c18",
-  "background_color": "#1a1c18"
+  "theme_color": "#010107",
+  "background_color": "#010107"
 }

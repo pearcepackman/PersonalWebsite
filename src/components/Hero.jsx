@@ -1,27 +1,55 @@
-import Reveal from "./ui/Reveal";
-import SplitChars from "./ui/SplitChars";
-import Container from "./ui/Container";
+import { useEffect, useRef } from "react";
+import headshot from "../assets/headshot.webp";
+import Hubble from "./sky/Hubble";
+import Logo from "./ui/Logo";
+import { ArrowIcon, LinkedInIcon } from "./ui/icons";
 
 export default function Hero() {
+  const frame = useRef(null);
+
+  useEffect(() => {
+    if (!matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return undefined;
+    const el = frame.current;
+    const tilt = (x, y) => {
+      el.style.setProperty("--ry", `${(x * 10).toFixed(2)}deg`);
+      el.style.setProperty("--rx", `${(-y * 10).toFixed(2)}deg`);
+    };
+    const onMove = (e) => {
+      const r = el.getBoundingClientRect();
+      tilt((e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5);
+    };
+    const onLeave = () => tilt(0, 0);
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerleave", onLeave);
+    return () => {
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeave);
+    };
+  }, []);
+
   return (
-    <header id="hero" className="pt-[90px] pb-[60px] md:pt-[150px] md:pb-[110px]">
-      <Container>
-        <Reveal onMount className="mb-9 flex items-center gap-[14px] font-mono text-xs tracking-[0.16em] text-accent md:mb-[52px]">
-          <span>Software Engineer, Baltimore / DMV</span>
-          <span className="h-px max-w-[70px] flex-1 bg-line-2" />
-        </Reveal>
-
-        <h1 className="font-serif text-[length:var(--text-hero)] font-normal leading-[0.9] tracking-[-0.038em]">
-          <SplitChars onMount text="Pearce" delayStart={0.15} />
-          <span className="block text-text-2">
-            <SplitChars onMount text="Packman" delayStart={0.15 + 6 * 0.025 + 0.08} />
-          </span>
-        </h1>
-
-        <Reveal onMount delay={0.2} as="p" className="mt-10 max-w-[40ch] text-lg leading-[1.5] text-text-2 md:mt-[72px] md:text-[23px]">
-          Sole developer across four shipped production systems, spanning full-stack development, cloud infrastructure, and AI feature integration. CS student at UMBC, graduating December 2026. I worked as a <b className="font-semibold text-text">mechanic and in construction</b> before college, went to school for business and finance first, then switched to computer science after a year and never looked back.
-        </Reveal>
-      </Container>
-    </header>
+    // Pauses Hubble once the whole hero is off screen. Watching Hubble itself would strand it
+    // whenever it drifted past the edge.
+    <div data-pause="">
+      <Hubble />
+      <header className="hero" id="hero">
+        <div>
+          <h1>Pearce<br />Packman</h1>
+          <p className="lede">
+            Software engineer building full-stack apps, cloud infrastructure, and AI features. CS at UMBC, graduating December 2026.
+          </p>
+          <div className="cta">
+            <a className="pill solid" href="/websiteResume.pdf" target="_blank" rel="noopener">Resume <ArrowIcon /></a>
+            <a className="pill glass" href="https://github.com/pearcepackman" target="_blank" rel="noopener"><Logo name="github" />GitHub</a>
+            <a className="pill glass" href="https://www.linkedin.com/in/pearce-packman/" target="_blank" rel="noopener"><LinkedInIcon />LinkedIn</a>
+          </div>
+        </div>
+        <div ref={frame} className="frame glass frost">
+          <div className="shot">
+            <img src={headshot} alt="Headshot of Pearce Packman, smiling, in a white polo" width="800" height="1000" fetchPriority="high" />
+          </div>
+        </div>
+      </header>
+    </div>
   );
 }
