@@ -22,30 +22,21 @@ export default function WriteUp({ ref, onClose }) {
             <CloseIcon />
           </button>
         </div>
-        <div className="scroll">
-          <p>The longer version of that loop.</p>
+        <div className="scroll" tabIndex={0} role="region" aria-labelledby="writeup-title">
+          <h3>Where I Started</h3>
+          <p>When I first started building with AI, I loved how fast it was, but the code got messy quickly. I’d end up with duplicate helper functions, pages that each had their own styling, and features where you could add something but not edit or delete it. Most of that came down to the AI not knowing what was already in the project, and I didn’t have a good way to catch it. So I started building a process around it.</p>
 
-          <h3>The Problem</h3>
-          <p>AI makes a small team fast, and it’s easy to get sloppy: duplicate helpers nobody knows exist, one-off styles everywhere, and features that ship with an Add button but no way to edit or delete. The agents aren’t bad at code. They just don’t have the context, and nothing is checking their work.</p>
+          <h3>Planning Comes First</h3>
+          <p>Now a lot of the work happens before any code gets written. I have agents research the codebase and put together a detailed plan that looks at the feature from every perspective: what’s in scope, how long it should take, how it fits with what we already have, which parts of the UI we can reuse, what changes in the database, and whether there are any security concerns. Then another agent goes through the plan looking for holes, since problems are much easier to fix there than after everything is built.</p>
 
-          <h3>Plan Before Any Code Exists</h3>
-          <p>Two agents research the codebase separately so the plan builds on what’s already there. Then a reviewer agent’s only job is to break the plan. Every plan answers the same questions for each thing a feature creates: can you create it, view it, edit it, and delete it, and what does it look like when it’s empty?</p>
+          <h3>Using Different Agents</h3>
+          <p>I’ve had better results splitting the work up than asking one agent to do everything. I use separate agents for UI/UX, database, backend, security, and architecture, and each one looks at the feature from its own angle. If one of them flags a problem, it has to point to the actual code, which saves me from chasing issues that aren’t there.</p>
 
-          <h3>Enforce It With Tools</h3>
-          <p>A rule in a prompt is a suggestion. Hooks run typechecks and related tests before an agent can finish, and block risky things like running migrations against a shared database or force-pushing.</p>
+          <h3>Learning From Mistakes</h3>
+          <p>When I see the same mistake twice, I try to turn it into a rule that gets checked automatically. Type checks and tests run before an agent can finish, risky commands like force-pushing are blocked, and nothing merges until all the checks pass. Every branch also gets its own database, so I can try out a change without breaking anyone else’s work.</p>
 
-          <h3>Review Like a Team</h3>
-          <p>Separate reviewers each check one thing: correctness against the plan, security, the database, the frontend at phone and desktop sizes, and the project’s own rules. Anything they flag that doesn’t point at real code gets thrown out.</p>
-
-          <h3>Turn Mistakes Into Rules</h3>
-          <ul>
-            <li>Every branch gets its own database, so unmerged migrations can’t break anyone else’s work.</li>
-            <li>Nothing merges until every check is green, even with auto-merge on.</li>
-            <li>Quick checks run on every commit and the full suite runs once at merge. If tests take too long, people skip them.</li>
-          </ul>
-
-          <h3>What I Haven’t Figured Out Yet</h3>
-          <p>I haven’t measured the impact yet. Reviews feel faster and bugs get caught earlier, but I can’t show you numbers until I track them.</p>
+          <h3>Where I’m At Now</h3>
+          <p>I’m still adjusting this as I learn what works. It takes more setup than just asking for a feature, but it lets me move quickly and still feel good about what I’m shipping.</p>
         </div>
       </div>
     </dialog>

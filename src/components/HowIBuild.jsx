@@ -7,7 +7,7 @@ import { ArrowIcon } from "./ui/icons";
 const STEPS = [
   {
     title: "Plan",
-    text: "Agents draft competing plans and pick them apart before any code gets written.",
+    text: "Agents research the codebase and write a detailed plan, then another one looks for holes in it.",
     icon: <><path d="M4 7h7v6H4zM19 7h7v6h-7zM7.5 13v4h15v-4M15 17v6" /><path d="M12 23h6" /></>,
   },
   {
@@ -17,7 +17,7 @@ const STEPS = [
   },
   {
     title: "Review",
-    text: "Specialized reviewers check security, architecture, UI, and data.",
+    text: "Separate agents check the UI, database, backend, security, and architecture.",
     icon: <><circle cx="13" cy="13" r="8" /><path d="m19 19 6 6M9.5 13l2.5 2.5 4.5-5" /></>,
   },
   {
@@ -31,9 +31,17 @@ export default function HowIBuild() {
   const dialog = useRef(null);
   const opener = useRef(null);
 
+  // Starts at the top every time, with focus on the text so the arrow keys scroll it.
+  const open = () => {
+    dialog.current.showModal();
+    const text = dialog.current.querySelector(".scroll");
+    text.scrollTop = 0;
+    text.focus({ preventScroll: true });
+  };
+
   return (
     <Section id="build" title="How I Build" art={<BlackHole />}>
-      <p className="intro rv">I build with AI every day. Every feature goes through the same loop.</p>
+      <p className="intro rv">I build with AI every day, and this is my process.</p>
       <div className="flow rv">
         {STEPS.map(({ title, text, icon }) => (
           <div key={title} className="node">
@@ -48,8 +56,8 @@ export default function HowIBuild() {
         <span className="track" aria-hidden="true"><i /></span>
       </div>
       <div className="rule glass frost rv">
-        <p>If the same mistake happens twice, it becomes a rule that hooks, lint checks, and tests enforce.</p>
-        <button ref={opener} className="pill solid" type="button" aria-haspopup="dialog" onClick={() => dialog.current.showModal()}>
+        <p>When I see the same mistake twice, I turn it into a rule that gets checked automatically.</p>
+        <button ref={opener} className="pill solid" type="button" aria-haspopup="dialog" onClick={open}>
           Read the Full Write-Up <ArrowIcon />
         </button>
       </div>
