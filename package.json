@@ -2,7 +2,7 @@
   "name": "personal-website",
   "version": "0.1.0",
   "private": true,
-  "description": "Pearce Packman's personal portfolio site — React, Vite, Tailwind CSS, and Framer Motion.",
+  "description": "Pearce Packman's personal portfolio site — React, Vite, and Tailwind CSS.",
   "author": "Pearce Packman",
   "homepage": "https://pearcepackman.com/",
   "repository": {
@@ -10,17 +10,10 @@
     "url": "https://github.com/pearcepackman/PersonalWebsite.git"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.4.1",
     "@tailwindcss/vite": "^4.3.0",
-    "@testing-library/dom": "^10.4.0",
-    "@testing-library/jest-dom": "^6.6.3",
-    "@testing-library/react": "^16.2.0",
-    "@testing-library/user-event": "^13.5.0",
-    "framer-motion": "^12.23.11",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "tailwindcss": "^4.3.0",
-    "web-vitals": "^2.1.4"
+    "tailwindcss": "^4.3.0"
   },
   "scripts": {
     "start": "vite --host",

@@ -1,21 +1,15 @@
 import React from "react";
 import App from "./App.jsx";
 
-// Runs once in Node at `vite build` time (see vite-prerender-plugin in vite.config.js), not
-// in the browser — its output gets baked directly into dist/index.html's #root so crawlers
-// that don't execute JS (most AI crawlers, some SEO tools) see real content instead of an
-// empty div. src/index.jsx then hydrates onto this markup on the client rather than
-// re-rendering from scratch. index.html's <title>/meta tags are already static and correct,
-// so there's no need to also return a `head` override here — just the rendered HTML.
+// Runs once in Node during `npm run build`, never in the browser. scripts/build.mjs builds
+// this file as its own throwaway bundle, runs it, and puts the HTML inside #root in
+// dist/index.html, so crawlers that don't run JS see the real page instead of an empty div.
+// src/index.jsx then hydrates onto that markup. The <title> and meta tags are static in
+// index.html, so only the body HTML is returned here.
 //
-// react-dom/server is dynamically imported here, not statically at the top of the file —
-// per vite-prerender-plugin's own documented guidance, a static import of anything
-// server-only causes Vite's bundler to pull it into the client-facing bundle too, since it
-// can't tell "shared code both entries need" from "code only the prerender pass needs".
-// Confirmed via Lighthouse this exact mistake resulted in a 327KB chunk (react-dom/server's
-// full renderToString engine, bigger than the entire real app bundle) being shipped to and
-// executed by every visitor's browser for zero benefit — the dominant cause of the site-wide
-// load-time lag this was chasing, not the animation code.
+// Nothing in the client code may import this file. react-dom/server is 327KB, bigger than
+// the whole app, and an earlier plugin-based setup shipped it to every visitor by accident.
+// Keeping the two builds separate is what prevents that.
 export async function prerender() {
   const { renderToString } = await import("react-dom/server");
   const html = renderToString(

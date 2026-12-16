@@ -1,102 +1,156 @@
-import SectionHeader from "./ui/SectionHeader";
-import Reveal from "./ui/Reveal";
-import Container from "./ui/Container";
+import { useEffect, useRef, useState } from "react";
+import Section from "./ui/Section";
+import Badge from "./ui/Badge";
+import { FlipIcon } from "./ui/icons";
 
-const ENTRIES = [
+const TURN_MS = 320; // matches the .flipcard transition
+
+const JOBS = [
   {
-    id: "occams",
-    year: "May 2026 - Present",
     org: "Occams Group",
     href: "https://www.occamsgroup.com/",
-    loc: "Software Engineer",
-    headline: "Sole developer on four live production systems.",
+    role: "Software / AI Engineer",
+    dates: "April 2026 – Present",
+    icon: "layers",
+    title: "First Engineer on Internal Projects",
+    lead: "I designed and built the recruiting platform our team uses.",
     bullets: [
-      "Designed and built a full-stack AI-powered platform, on Azure infrastructure I provisioned and manage end to end",
-      "Built 10+ AI-driven features (candidate scoring, resume parsing, autonomous LinkedIn sourcing via an AI agent) through a governed Claude API layer with cost tracking, rate limiting, and prompt-injection defenses",
-      "Implemented 680+ automated tests (Jest, Supertest, Playwright E2E) behind a trunk-based CI/CD pipeline with an enforced pre-push quality gate",
-      "Testing and CI/CD approach recognized by the CTO as a model for engineering practices, sparking discussion of adopting it more broadly",
-      "Set up Microsoft SSO (Azure AD) and Graph API integration for email/calendar workflows, plus a homegrown observability system and an in-app feedback and help center the team uses daily",
-      "Sole developer across four shipped full-stack production systems, including a contact enrichment platform and the company's public website, presenting progress directly to C-suite",
-      "Independently built a separate contact enrichment platform (TypeScript, PostgreSQL, Prisma), processing hundreds of bulk contact enrichments rated by the team as far more accurate than their prior tooling",
+      "Sole developer, responsible for the architecture, Azure infrastructure, CI/CD, and 680+ automated tests.",
+      "Took it from an empty repo to a live v1 in about six weeks.",
+      "Went from intern in April to engineer in October.",
+      "Built 10+ AI features, like resume parsing and candidate scoring, through one Claude API layer with cost tracking and rate limits.",
+      "One of two lead developers on an AI-powered CRM. I built the pipeline and leads modules and set up our sprints.",
     ],
-    tags: "React · Node.js · TypeScript · PostgreSQL · Azure · Docker · GitHub Actions · Claude API · Claude Code · Jest · Supertest · Playwright · Microsoft Graph API · Azure AD/SSO",
+    tags: ["React", "Node.js", "TypeScript", "PostgreSQL", "Azure", "Claude API", "Playwright"],
+    story: [
+      "I joined Occams as an intern in April. Recruiting was running on a general-purpose CRM that didn’t fit how the team works, and I was given some basic requirements for something better. From there I planned the architecture, built the platform from an empty repo, and had v1 live in about six weeks.",
+      "Once people were using it, their feedback drove the work. I helped the recruiters get set up and met with them regularly, including one three-hour session where we walked through a real workday together. The response has been really positive, especially on AI features like resume parsing and candidate scoring.",
+      "I also learned a lot along the way. I put off automated testing for longer than I should have, and it took a few attempts at login before I landed on Microsoft SSO, which is what the team had wanted from the start. Today I maintain the platform and keep adding to it, with more than 680 tests making sure new features don’t break the old ones.",
+    ],
   },
   {
-    id: "dams",
-    year: "June 2025 - Present",
     org: "DAMS Lab",
     href: "https://damslabumbc.github.io/",
-    loc: "UMBC · Research Assistant",
-    headline: "Indoor navigation, built to respect privacy.",
+    place: ", UMBC",
+    role: "Research Assistant",
+    dates: "June 2025 – Present",
+    icon: "waves",
+    title: "Privacy-Preserving Indoor Navigation",
+    lead: "Navigation that works inside buildings, where GPS doesn’t.",
     bullets: [
-      "Built a real-time indoor navigation system using 20+ Bluetooth beacons across 3 floors of a UMBC building, deployed via TestFlight",
-      "Owned the hardware layer end to end (beacon installation, signal processing, device ranging) and implemented an A* pathfinding algorithm for real-time multi-floor navigation",
-      "Presented at three UMBC research days, including a live demo for the CSEE department chair and research faculty",
-      "Developing IoT hardware/firmware curriculum for SPACES, a new UMBC course launching 2027",
+      "Worked with a team to build a real-time indoor navigation app using 20+ Bluetooth beacons across 3 floors of a UMBC building.",
+      "Owned the hardware layer: beacon installation, signal processing, and device ranging, plus A* pathfinding across floors.",
+      "Presented at three UMBC research days, including a live demo for the CSEE department chair.",
+      "Developing the IoT hardware and firmware curriculum for SPACES, a new UMBC course launching in 2027.",
     ],
-    tags: "React Native · Bluetooth Low Energy · Signal Processing · Pathfinding Algorithms (A*) · ESP32 · IoT",
-  },
-  {
-    id: "hackhounds",
-    year: "April 2025",
-    org: "HackHounds 2025",
-    href: "https://devpost.com/software/d-kh8jf4",
-    loc: "Hackathon Winner",
-    headline: "Best Computer Vision, built in 24 hours.",
-    bullets: [
-      "Awarded Best Computer Vision for developing a goal-tracking app using image recognition to monitor user progress",
-      "Designed a clean, user-friendly UI in React Native",
-      "Learned React Native UI in 24 hours and collaborated with a team under tight deadlines",
+    tags: ["React Native", "Bluetooth Low Energy", "Signal Processing", "A* Pathfinding", "ESP32"],
+    story: [
+      "GPS is unreliable indoors, so our team placed Bluetooth beacons throughout a UMBC building and built an app that uses them to guide you from room to room. Your phone listens for the beacons around it, estimates your position from the strength of each signal, and finds the best route to where you’re going, even across floors.",
+      "I led the hardware side of the project, from installing the beacons to turning their signals into distances the app could rely on. Bluetooth readings jump around a lot, so much of that work was filtering out the noise. I also designed the pathfinding between floors and built the screens that show your position and directions as you walk.",
+      "Privacy shaped the project from the beginning, so the app gets you where you’re going without tracking you or storing any personal data. I’m now helping bring that same kind of hands-on IoT work into a new UMBC course launching in 2027.",
     ],
-    tags: "React Native · TypeScript · Computer Vision · Expo",
   },
 ];
 
+function JobCard({ job }) {
+  const [flipped, setFlipped] = useState(false);
+  const [turn, setTurn] = useState(null);
+  const card = useRef(null);
+  const timer = useRef(0);
+  const busyUntil = useRef(0);
+  const moveFocus = useRef(false);
+
+  const flip = () => {
+    const now = performance.now();
+    if (turn || now < busyUntil.current) return;
+    moveFocus.current = true;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setFlipped(!flipped);
+      return;
+    }
+    busyUntil.current = now + TURN_MS * 2;
+    setTurn("out");
+    timer.current = setTimeout(() => {
+      setFlipped(!flipped);
+      setTurn("in");
+    }, TURN_MS);
+  };
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  // The far side has to be painted edge-on once before it can turn to face front.
+  useEffect(() => {
+    if (turn !== "in") return undefined;
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => setTurn(null));
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [turn]);
+
+  useEffect(() => {
+    if (!moveFocus.current) return;
+    moveFocus.current = false;
+    card.current.querySelector(".side:not([inert]) .more").focus({ preventScroll: true });
+    // On a phone the button sits far below the top of the side that just appeared.
+    const wrapper = card.current.parentElement;
+    if (wrapper.getBoundingClientRect().top < 0) wrapper.scrollIntoView({ block: "start" });
+  }, [flipped]);
+
+  const org = <a className="textlink" href={job.href} target="_blank" rel="noopener">{job.org}</a>;
+
+  return (
+    <div className="rv cell">
+      <article ref={card} className="card glass frost flipcard" data-turn={turn ?? undefined}>
+        <div className="side" inert={flipped}>
+          <Badge icon={job.icon} />
+          <div className="meta">
+            <span>{org}{job.place} · {job.role}</span>
+            <span>{job.dates}</span>
+          </div>
+          <h3>{job.title}</h3>
+          <p className="lead">{job.lead}</p>
+          <ul>
+            {job.bullets.map((b) => <li key={b}>{b}</li>)}
+          </ul>
+          <div className="foot">
+            <div className="tags">
+              {job.tags.map((t) => <span key={t}>{t}</span>)}
+            </div>
+            <button className="pill more" type="button" onClick={flip}><FlipIcon /><span>Read the Full Story</span></button>
+          </div>
+        </div>
+        <div className="side" inert={!flipped}>
+          <div className="meta">
+            <span>{org}</span>
+            <span>The Full Story</span>
+          </div>
+          <div className="story">
+            {job.story.map((text) => <p key={text}>{text}</p>)}
+          </div>
+          <div className="foot">
+            <button className="pill more" type="button" onClick={flip}><FlipIcon /><span>Back to Summary</span></button>
+          </div>
+        </div>
+      </article>
+    </div>
+  );
+}
+
 export default function Work() {
   return (
-    <section id="work" className="border-t border-line py-24 md:py-[110px]">
-      <Container>
-        <SectionHeader number="02" label="Work" />
-
-        <div>
-          {ENTRIES.map((e, i) => (
-            <Reveal
-              key={e.id}
-              delay={i * 0.05}
-              className={`group grid grid-cols-1 gap-8 py-10 transition-transform duration-[450ms] ease-[cubic-bezier(0.19,1,0.22,1)] hover:translate-x-3 md:grid-cols-[220px_1fr] md:gap-[60px] md:py-14 ${
-                i < ENTRIES.length - 1 ? "border-b border-line" : ""
-              }`}
-            >
-              <div>
-                <div className="mb-3 font-mono text-xs text-accent">{e.year}</div>
-                <a
-                  href={e.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block font-serif text-[27px] font-normal leading-[1.05] text-text transition-colors duration-[450ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:text-accent"
-                >
-                  {e.org}{" "}
-                  <span className="inline-block align-super text-[18px] opacity-60 transition-transform duration-[450ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-1 group-hover:-translate-y-1">↗︎</span>
-                </a>
-                <div className="mt-2 text-[13px] text-muted">{e.loc}</div>
-              </div>
-              <div>
-                <h3 className="mb-[18px] font-serif text-[26px] font-normal leading-[1.15] tracking-[-0.015em] md:text-[31px]">
-                  {e.headline}
-                </h3>
-                <ul className="space-y-2">
-                  {e.bullets.map((b) => (
-                    <li key={b} className="max-w-[62ch] pl-4 text-base leading-[1.7] text-text-2 relative before:absolute before:left-0 before:content-['–'] before:text-accent">
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-[22px] font-mono text-[11px] tracking-[0.05em] text-muted">{e.tags}</div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </Container>
-    </section>
+    <Section id="work" title="Work">
+      <div className="grid2">
+        {JOBS.map((job) => <JobCard key={job.org} job={job} />)}
+      </div>
+      <div className="strip glass frost rv">
+        <Badge icon="trophy" small />
+        <b>
+          <a className="textlink" href="https://devpost.com/software/d-kh8jf4" target="_blank" rel="noopener">
+            HackHounds 2025 · Best Computer Vision
+          </a>
+        </b>
+        <p>A goal-tracking app that checks your progress with image recognition, built with a team in 24 hours.</p>
+      </div>
+    </Section>
   );
 }

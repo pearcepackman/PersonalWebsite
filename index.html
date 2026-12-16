@@ -2,63 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <!-- Sets the correct theme before the browser paints anything, full stop. The
-         prerendered HTML has no way to know the visitor's real theme preference (no
-         window/localStorage exist in Node at build time), so it ships with no data-theme
-         attribute at all — which defaults to the dark palette (see :root in index.css).
-         Without this script, every light-mode visitor would see a flash of dark theme that
-         corrects itself once React hydrates and useTheme.js's effect runs — this script runs
-         synchronously (no defer/async/type=module) so it blocks first paint until it's done,
-         matching what useTheme.js itself does, just early enough to avoid ever painting the
-         wrong theme in the first place. Keep this in sync with useTheme.js's own logic if
-         that ever changes. -->
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem("theme");
-          var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-          document.documentElement.setAttribute("data-theme", theme);
-        } catch (e) {}
-      })();
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#010107" />
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#1a1c18" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Loaded non-render-blocking: a plain <link rel="stylesheet"> here would hold up the
-         very first paint until this CSS downloads, which is exactly the kind of delay that
-         widens the gap between "prerendered HTML paints" and "JS hydrates and animations
-         start" (see docs/frontend-standards.md's fluid-typography section for the related
-         freeze-then-animate issue this contributes to). preload fetches it at high priority
-         without blocking render; the media="print" trick applies it once loaded without ever
-         blocking; noscript covers JS-disabled visitors. font-display=swap (already in the
-         URL) still keeps text visible in a fallback font the moment it can, either way. -->
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600&family=Fragment+Mono&display=swap"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600&family=Fragment+Mono&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600&family=Fragment+Mono&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
 
     <!-- Primary SEO -->
     <title>Pearce Packman - Software Engineer</title>
-    <meta name="description" content="CS student at UMBC and Software Engineer at Occams Group. Full-stack developer with experience in React, Node.js, PostgreSQL, Azure, and AI integration. Based in Maryland." />
+    <meta name="description" content="Software engineer building full-stack apps, cloud infrastructure, and AI features. Computer Science at UMBC, based in Maryland." />
     <meta name="author" content="Pearce Packman" />
     <meta name="keywords" content="Pearce Packman, software engineer, full stack developer, React, Node.js, UMBC, Maryland, portfolio" />
 
@@ -66,7 +22,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://pearcepackman.com/" />
     <meta property="og:title" content="Pearce Packman - Software Engineer" />
-    <meta property="og:description" content="CS student at UMBC and Software Engineer at Occams Group. Full-stack developer with experience in React, Node.js, PostgreSQL, Azure, and AI integration." />
+    <meta property="og:description" content="Software engineer building full-stack apps, cloud infrastructure, and AI features. Computer Science at UMBC, based in Maryland." />
     <meta property="og:image" content="https://pearcepackman.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -75,14 +31,13 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://pearcepackman.com/" />
     <meta name="twitter:title" content="Pearce Packman - Software Engineer" />
-    <meta name="twitter:description" content="CS student at UMBC and Software Engineer at Occams Group. Full-stack developer with experience in React, Node.js, PostgreSQL, Azure, and AI integration." />
+    <meta name="twitter:description" content="Software engineer building full-stack apps, cloud infrastructure, and AI features. Computer Science at UMBC, based in Maryland." />
     <meta name="twitter:image" content="https://pearcepackman.com/og-image.png" />
 
     <link rel="manifest" href="/manifest.json" />
     <link rel="canonical" href="https://pearcepackman.com/" />
 
-    <!-- Structured data — static (not React-rendered), so it's visible to every crawler
-         regardless of JS execution, including ones that don't render the prerendered #root. -->
+    <!-- Structured data. Static, so every crawler sees it whether or not it runs JS. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -116,27 +71,50 @@
         "@type": "WebSite",
         "url": "https://pearcepackman.com/",
         "name": "Pearce Packman",
-        "description": "CS student at UMBC and Software Engineer at Occams Group. Full-stack developer with experience in React, Node.js, PostgreSQL, Azure, and AI integration."
+        "description": "Software engineer building full-stack apps, cloud infrastructure, and AI features. Computer Science at UMBC, based in Maryland."
       }
     </script>
 
-    <!-- Umami analytics — cookieless, aggregate page views only, no PII -->
+    <!-- Without JS nothing can flip, open or copy, so lay all of it out on the page instead.
+         These rules are unlayered, so they beat the layered ones in src/index.css. -->
+    <noscript>
+      <style>
+        /* Nav: the plain links replace the menu on small screens */
+        .nav .menu, .nav .menu-btn { display: none; }
+        @media (max-width: 900px) {
+          .nav { position: relative; top: 0; height: auto; }
+          .nav .bar { flex-wrap: wrap; border-radius: 28px; }
+          .nav .links { display: flex; flex-wrap: wrap; width: 100%; margin-left: -12px; }
+        }
+
+        /* Buttons that need JS */
+        .flipcard .more, .rule button, .mail button, .writeup .x, .face.back .close, .face .flip svg { display: none; }
+
+        /* Work cards: full story under the summary */
+        .flipcard { gap: 40px; }
+        .flipcard > .side { grid-area: auto; }
+        .flipcard > .side[inert] { visibility: visible; }
+
+        /* Photo tiles: story under the photo */
+        .tile { aspect-ratio: auto; perspective: none; }
+        .tile .inner { height: auto; transform-style: flat; }
+        .face, .face[inert] { position: relative; inset: auto; opacity: 1; }
+        .face.front { aspect-ratio: 4 / 5; min-height: 0; }
+        .face .flip { pointer-events: none; }
+        .face.back { margin-top: 12px; padding: 28px; transform: none; }
+        .face.back .text { overflow: visible; padding-right: 0; }
+
+        /* Write-up: a normal block in the page */
+        .writeup { display: block; position: static; width: 100%; max-height: none; margin: 30px auto 0; }
+        .writeup .sheet { max-height: none; overflow: visible; }
+      </style>
+    </noscript>
+
+    <!-- Umami analytics: cookieless, aggregate page views only, no PII -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="d62c3324-a54e-40a5-be3f-120c5e1b9814"></script>
   </head>
   <body>
-    <noscript>
-      <h1>Pearce Packman - Software Engineer</h1>
-      <p>CS student at UMBC and Software Engineer at Occams Group. Full-stack developer with experience in React, Node.js, PostgreSQL, Azure, and AI integration. Based in Maryland.</p>
-      <p>
-        <a href="mailto:pearcepackman@gmail.com">Email</a> ·
-        <a href="https://www.linkedin.com/in/pearce-packman/">LinkedIn</a> ·
-        <a href="https://github.com/pearcepackman">GitHub</a> ·
-        <a href="/websiteResume.pdf">Resume</a>
-      </p>
-      <p>You need to enable JavaScript for the full interactive site.</p>
-    </noscript>
     <div id="root"></div>
-    <script prerender type="module" src="/src/prerender.jsx"></script>
     <script type="module" src="/src/index.jsx"></script>
   </body>
 </html>

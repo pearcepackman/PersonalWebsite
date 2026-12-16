@@ -1,13 +1,25 @@
 # Pearce Packman
 
-> Software Engineer based in the Baltimore/DMV area. CS student at UMBC and Software Engineer at Occams Group, building full-stack and AI-integrated production systems.
+> Software engineer building full-stack apps, cloud infrastructure, and AI features. Software / AI Engineer at Occams Group and Computer Science student at UMBC, graduating December 2026. Based in Maryland.
 
-Pearce is a full-stack developer with experience in React, Node.js, PostgreSQL, Azure, and AI integration (Claude API, Manus API). He worked as a mechanic and in construction before college, started in business/finance, then switched to computer science.
+Pearce works mostly in TypeScript, React, Node.js, PostgreSQL, and Azure, and builds AI features with the Claude API. Before college he was a mechanic, then worked in solar and construction.
 
 ## Work
 
-- **Occams Group** — Sole developer on OccamsRecruit (an AI-powered ATS live in daily use) and OccamsEnrichment (a contact enrichment platform). Built candidate scoring, resume parsing, and interview question generation with the Claude API, plus autonomous LinkedIn sourcing via a Manus AI agent. Wrote 500+ automated tests (Jest, Supertest, Playwright) with a full CI/CD pipeline.
-- **DAMS Lab (UMBC)** — Research work presented at three UMBC research days.
+- **Occams Group**, Software / AI Engineer (April 2026 to present): The first engineer on the company's internal projects. Built a full-stack recruiting platform by himself, including the architecture, the Azure infrastructure, and 680+ automated tests behind CI/CD. Built 10+ AI features, such as resume parsing and candidate scoring, through one Claude API layer with cost tracking and rate limits. Also built a contact enrichment tool, and is one of two lead developers on an AI-powered CRM.
+- **DAMS Lab, UMBC**, Research Assistant (June 2025 to present): Privacy-preserving indoor navigation using 20+ Bluetooth beacons across 3 floors of a UMBC building. Handled beacon installation, signal processing, device ranging, and A* pathfinding across floors. Presented at three UMBC research days.
+- **HackHounds 2025**: Best Computer Vision, for a goal-tracking app that checks progress with image recognition, built with a team in 24 hours.
+
+## Projects
+
+- [Planet Collision Simulator](https://github.com/pearcepackman/CMSC483-Collision-Simulation): Two planets made of thousands of particles colliding in real time, with CPU and GPU versions. C++, OpenMP, HIP, Python. Built with a classmate.
+- [CorePanel](https://github.com/pearcepackman/CorePanel): Desktop system monitor that charts live CPU, GPU, RAM, and disk data. C++, C#, Qt.
+- [Smart Home Dashboard](https://github.com/pearcepackman/Smart-home-dashboard): ESP32 sensors reporting over USB serial to a Node.js backend and a React Native app.
+
+## Education
+
+- University of Maryland, Baltimore County: B.S. Computer Science, August 2024 to December 2026
+- Carroll Community College: A.A. Arts and Sciences, 2022 to 2024, Magna Cum Laude
 
 ## Links
 
@@ -19,4 +31,4 @@ Pearce is a full-stack developer with experience in React, Node.js, PostgreSQL, 
 
 ## Notes for crawlers
 
-This site's source is available at the GitHub link above. The homepage (https://pearcepackman.com/) is prerendered — the full page content (bio, work history, project details, skills) is present in the static HTML, not only client-rendered.
+The homepage is prerendered. All of its content, including the longer story behind each job and the write-up on building with AI, is in the static HTML.

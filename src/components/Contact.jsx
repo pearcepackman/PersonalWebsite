@@ -1,120 +1,54 @@
-import { useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
-import Reveal from "./ui/Reveal";
-import Container from "./ui/Container";
+import { useEffect, useRef, useState } from "react";
+import Logo from "./ui/Logo";
+import { ArrowIcon, CopyIcon, LinkedInIcon } from "./ui/icons";
 
-// Set these in .env.local for local dev, and in the Netlify dashboard's environment
-// variables for production — see .env.example. Never commit real values.
-const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+const EMAIL = "pearcepackman@gmail.com";
 
-// Guarded on `window` too, not just the key — this module is imported by the build-time
-// prerender script (see src/prerender.jsx), which runs in Node where @emailjs/browser
-// (a browser-only package) would throw.
-if (typeof window !== "undefined" && EMAILJS_PUBLIC_KEY) {
-  emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY, limitRate: { throttle: 10000 } });
+// The clipboard API only exists on https and localhost, and embedded browsers can refuse it.
+// The fallback copies a text selection, and leaves the address selected if that fails too.
+async function copyText(element) {
+  try {
+    await navigator.clipboard.writeText(element.textContent);
+    return true;
+  } catch {
+    const selection = getSelection();
+    selection.selectAllChildren(element);
+    const copied = document.execCommand("copy");
+    if (copied) selection.removeAllRanges();
+    return copied;
+  }
 }
 
 export default function Contact() {
-  const formRef = useRef(null);
-  const [formState, setFormState] = useState("idle"); // idle | sending | success | error
+  const address = useRef(null);
+  const [message, setMessage] = useState("");
+  const timer = useRef(0);
 
-  function handleSubmit(e) {
-    e.preventDefault();
-    const form = formRef.current;
-    if (form.website.value) return; // honeypot
-    const name = form.from_name.value.trim();
-    const email = form.from_email.value.trim();
-    const message = form.message.value.trim().slice(0, 2000);
-    if (!name || !email || !message) return;
+  useEffect(() => () => clearTimeout(timer.current), []);
 
-    if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
-      console.error("EmailJS env vars are not set — see .env.example");
-      setFormState("error");
-      return;
-    }
-
-    setFormState("sending");
-    emailjs
-      .send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, { from_name: name, from_email: email, message })
-      .then(() => {
-        setFormState("success");
-        form.reset();
-        setTimeout(() => setFormState("idle"), 60000);
-      })
-      .catch((err) => {
-        console.error("EmailJS error:", err);
-        setFormState("error");
-      });
-  }
+  const copy = async () => {
+    clearTimeout(timer.current);
+    const copied = await copyText(address.current);
+    setMessage(copied ? "Copied to Clipboard" : "Your browser blocked the copy. The address is selected above.");
+    timer.current = setTimeout(() => setMessage(""), 2200);
+  };
 
   return (
-    <section id="contact" className="pt-24 pb-8 md:pt-[120px]">
-      <Container>
-        <Reveal as="h2" className="mb-10 font-serif text-[length:var(--text-display)] font-normal leading-[0.9] tracking-[-0.03em] md:mb-[60px]">
-          Let's Build <em className="italic text-accent">Something</em>
-        </Reveal>
-
-        <Reveal delay={0.1} as="form" ref={formRef} onSubmit={handleSubmit} className="mb-16 max-w-xl md:mb-20" noValidate>
-          <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" />
-
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-            <label className="block">
-              <span className="font-mono text-[11px] tracking-[0.06em] text-muted">Name</span>
-              <input
-                type="text"
-                name="from_name"
-                required
-                maxLength={100}
-                placeholder="Your name"
-                className="mt-2 w-full border-b border-line bg-transparent py-2 text-[15px] text-text outline-none transition-colors duration-200 placeholder:text-muted focus:border-accent"
-              />
-            </label>
-            <label className="block">
-              <span className="font-mono text-[11px] tracking-[0.06em] text-muted">Email</span>
-              <input
-                type="email"
-                name="from_email"
-                required
-                maxLength={200}
-                placeholder="your@email.com"
-                className="mt-2 w-full border-b border-line bg-transparent py-2 text-[15px] text-text outline-none transition-colors duration-200 placeholder:text-muted focus:border-accent"
-              />
-            </label>
-          </div>
-
-          <label className="mt-6 block">
-            <span className="font-mono text-[11px] tracking-[0.06em] text-muted">Message</span>
-            <textarea
-              name="message"
-              required
-              maxLength={2000}
-              rows={4}
-              placeholder="What's on your mind?"
-              className="mt-2 w-full resize-y border-b border-line bg-transparent py-2 text-[15px] text-text outline-none transition-colors duration-200 placeholder:text-muted focus:border-accent"
-            />
-          </label>
-
-          <button
-            type="submit"
-            disabled={formState === "sending" || formState === "success"}
-            className="group relative mt-8 cursor-pointer font-mono text-[13px] tracking-[0.08em] text-text disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <span className="relative">
-              {formState === "idle" && "Send message"}
-              {formState === "sending" && "Sending…"}
-              {formState === "success" && "Message sent"}
-              {formState === "error" && "Try again"}
-              <span className="absolute -bottom-1 left-0 right-full h-px bg-accent transition-[right] duration-[350ms] ease-out group-hover:right-0" />
-            </span>
-          </button>
-
-          {formState === "error" && (
-            <p className="mt-3 text-sm text-text-2">Something went wrong, try again or email me directly.</p>
-          )}
-        </Reveal>
-      </Container>
+    <section id="contact" className="section" data-pause="" aria-labelledby="contact-title">
+      <div className="contact glass frost rv">
+        <h2 id="contact-title">Get in Touch</h2>
+        <p>Email is the fastest way to reach me.</p>
+        <div className="mail">
+          <a ref={address} href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <button className="glass" type="button" aria-label="Copy email address" onClick={copy}><CopyIcon /></button>
+        </div>
+        <p className="copied" aria-live="polite">{message}</p>
+        <div className="cta">
+          <a className="pill glass" href="https://www.linkedin.com/in/pearce-packman/" target="_blank" rel="noopener"><LinkedInIcon />LinkedIn</a>
+          <a className="pill glass" href="https://github.com/pearcepackman" target="_blank" rel="noopener"><Logo name="github" />GitHub</a>
+          <a className="pill solid" href="/websiteResume.pdf" target="_blank" rel="noopener">Resume <ArrowIcon /></a>
+        </div>
+      </div>
     </section>
   );
 }
